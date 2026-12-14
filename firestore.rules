@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // User profile validation
+    function isValidUserProfile(data) {
+      return data.uid is string && data.uid.size() <= 128
+        && data.name is string && data.name.size() <= 200
+        && data.email is string && data.email.size() <= 200;
+    }
+
+    // User history item validation
+    function isValidHistoryItem(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.userId is string && data.userId == request.auth.uid
+        && data.type is string && data.type.size() <= 50
+        && data.title is string && data.title.size() <= 500
+        && data.details is string && data.details.size() <= 10000;
+    }
+
+    // Study Room validation (allows peer sharing via link)
+    function isValidStudyRoom(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 200
+        && data.pass is string && data.pass.size() <= 100;
+    }
+
+    // Room message validation
+    function isValidRoomMessage(data, roomId) {
+      return data.id is string && data.id.size() <= 128
+        && data.roomId == roomId
+        && data.senderName is string && data.senderName.size() <= 200
+        && data.text is string && data.text.size() <= 5000;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidUserProfile(incoming());
+      allow delete: if isOwner(userId);
+
+      match /history/{historyId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidHistoryItem(incoming());
+        allow update: if isOwner(userId) && isValidHistoryItem(incoming());
+        allow delete: if isOwner(userId);
+      }
+
+      match /stats/{statId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create, update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /rooms/{roomId} {
+      allow read: if true;
+      allow create, update: if isValidStudyRoom(incoming());
+      allow delete: if isSignedIn();
+
+      match /messages/{messageId} {
+        allow read: if true;
+        allow create: if isValidRoomMessage(incoming(), roomId);
+        allow update: if false;
+        allow delete: if isSignedIn();
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile stored after authenticating via Firebase Google Auth",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique user ID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the user"
+        },
+        "email": {
+          "type": "string",
+          "description": "Google email address of the user"
+        },
+        "picture": {
+          "type": "string",
+          "description": "Profile picture URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when account was created"
+        }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "HistoryItem": {
+      "title": "HistoryItem",
+      "description": "Persistent learning activity history record stored in Firestore",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique record ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of learning activity (summary, flashcards, quiz, mindmap, tutor, planner, search)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the learning item"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Human readable timestamp"
+        },
+        "details": {
+          "type": "string",
+          "description": "Short description of the activity"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp for sorting"
+        }
+      },
+      "required": ["id", "userId", "type", "title", "timestamp", "details"]
+    },
+    "UserStats": {
+      "title": "UserStats",
+      "description": "Real-time user study metrics, hours, quiz scores, and streak data",
+      "type": "object",
+      "properties": {
+        "totalStudyMinutes": {
+          "type": "number",
+          "description": "Total real minutes of active study time"
+        },
+        "quizzesCompleted": {
+          "type": "number",
+          "description": "Total quizzes completed"
+        },
+        "totalQuizScore": {
+          "type": "number",
+          "description": "Sum of correct answers across quizzes"
+        },
+        "totalQuizQuestions": {
+          "type": "number",
+          "description": "Total questions answered across quizzes"
+        },
+        "flashcardsMastered": {
+          "type": "number",
+          "description": "Total flashcards mastered"
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Current learning streak in days"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "description": "Last active date string in YYYY-MM-DD"
+        }
+      },
+      "required": ["totalStudyMinutes", "quizzesCompleted"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Collaborative study room for peer discussions, link sharing, and voice chat",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Room ID slug"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human friendly room name"
+        },
+        "pass": {
+          "type": "string",
+          "description": "Room security passcode"
+        },
+        "creatorUid": {
+          "type": "string",
+          "description": "Creator user UID"
+        },
+        "creatorName": {
+          "type": "string",
+          "description": "Creator display name"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last activity timestamp"
+        }
+      },
+      "required": ["id", "name", "pass", "creatorUid"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Real-time message posted in a study room",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique message ID"
+        },
+        "roomId": {
+          "type": "string",
+          "description": "Parent room ID"
+        },
+        "senderUid": {
+          "type": "string",
+          "description": "UID of the message sender"
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Display name of the sender"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp message was posted"
+        }
+      },
+      "required": ["id", "roomId", "senderUid", "senderName", "text"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents keyed by Firebase Auth UID"
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": "HistoryItem",
+      "description": "Subcollection of learning history items owned by the authenticated user"
+    },
+    "/users/{userId}/stats/{statId}": {
+      "schema": "UserStats",
+      "description": "Subcollection of user metrics and study hours progression"
+    },
+    "/rooms/{roomId}": {
+      "schema": "StudyRoom",
+      "description": "Collaborative study room document"
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": "RoomMessage",
+      "description": "Subcollection of real-time chat messages inside a study room"
+    }
+  }
+}

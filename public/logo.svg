@@ -1,0 +1,40 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sv-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B" />
+      <stop offset="52%" stop-color="#3730A3" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="sv-orbit" x1="8" y1="46" x2="56" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+    <linearGradient id="sv-spark" x1="32" y1="10" x2="32" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="55%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="sv-page-l" x1="16" y1="24" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#C7D2FE" />
+    </linearGradient>
+    <linearGradient id="sv-page-r" x1="48" y1="24" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#A5B4FC" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sv-bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+  <path d="M11.5 39.5C9.2 33.4 16.5 24.4 28.2 19.6C39.9 14.8 51.3 15.8 53.6 21.9" stroke="url(#sv-orbit)" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.45" />
+  <path d="M16.5 27.5C16.5 26.2 17.6 25.3 18.9 25.6L31.2 28.7V47.6L18.1 43.9C17.1 43.6 16.5 42.7 16.5 41.7V27.5Z" fill="url(#sv-page-l)" />
+  <path d="M47.5 27.5C47.5 26.2 46.4 25.3 45.1 25.6L32.8 28.7V47.6L45.9 43.9C46.9 43.6 47.5 42.7 47.5 41.7V27.5Z" fill="url(#sv-page-r)" />
+  <path d="M20.5 31.2L27.5 33M20.5 35.8L27.5 37.6" stroke="#4F46E5" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M43.5 31.2L36.5 33M43.5 35.8L36.5 37.6" stroke="#4338CA" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M53.6 21.9C55.9 28 48.5 37 36.8 41.8C25.1 46.6 13.8 45.6 11.5 39.5" stroke="url(#sv-orbit)" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="13.2" cy="41.4" r="2.6" fill="#38BDF8" />
+  <circle cx="13.2" cy="41.4" r="1.1" fill="#FFFFFF" />
+  <circle cx="51.4" cy="20.4" r="2.3" fill="#FB923C" />
+  <path d="M32 10.5L34.1 16.4L40 18.5L34.1 20.6L32 26.5L29.9 20.6L24 18.5L29.9 16.4L32 10.5Z" fill="url(#sv-spark)" />
+  <circle cx="32" cy="18.5" r="1.4" fill="#FFFBEB" />
+</svg>
